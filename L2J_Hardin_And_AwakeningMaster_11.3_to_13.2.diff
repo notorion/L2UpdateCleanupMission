@@ -1,0 +1,453 @@
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/Hardin.java dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/Hardin.java
+index 2aad59e..3e352ae 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/Hardin.java
++++ dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/Hardin.java
+@@ -46,7 +46,7 @@ import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
+ 
+ /**
+  * Hardin (Agent of Chaos) AI.
+- * @author Mobius
++ * @author Mobius, Notorion
+  */
+ public class Hardin extends Script
+ {
+@@ -67,6 +67,13 @@ public class Hardin extends Script
+ 	
+ 	@Override
+ 	public String onEvent(String event, Npc npc, Player player)
++	{
++		// Age of Magic: Class can no longer be changed through Agent of Chaos Hardin.
++		return "33870-no.html";
++	}
++	
++	@SuppressWarnings("unused")
++	private String onEventLegacy(String event, Npc npc, Player player)
+ 	{
+ 		final String htmltext = getHtmlMessage(player);
+ 		if (htmltext != null)
+@@ -246,10 +253,11 @@ public class Hardin extends Script
+ 	@Override
+ 	public String onFirstTalk(Npc npc, Player player)
+ 	{
+-		final String htmltext = getHtmlMessage(player);
+-		return htmltext == null ? "33870-01.html" : htmltext;
++		// Age of Magic: Class can no longer be changed through Agent of Chaos Hardin.
++		return "33870-no.html";
+ 	}
+ 	
++	@SuppressWarnings("unused")
+ 	private String getHtmlMessage(Player player)
+ 	{
+ 		if (player.getRace() == Race.ERTHEIA)
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/33870-no.html dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/33870-no.html
+index e2a47db..70c2fe9 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/33870-no.html
++++ dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/33870-no.html
+@@ -1,6 +1,4 @@
+ <html><body>Hardin:<br>
+-You are weak in spirit.<br>
+-You do not get spiritual strength.<br>
+-Leave.<br>
+-(Third class can be modified using the rebirth of the Statue of Giant. Splinter Chaos can be used after applying <font color="af9878">Chaos Essences</font>.)
++I don't think you need my help.<br>
++Don't waste your time, I can't help you.
+ </body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/AwakeningMaster.java dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/AwakeningMaster.java
+index 17c94cd..8f8b8cc 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/AwakeningMaster.java
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/AwakeningMaster.java
+@@ -47,7 +47,7 @@ import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
+ 
+ /**
+  * AwakeningMaster AI.
+- * @author Sdw
++ * @author Sdw, Notorion
+  */
+ public class AwakeningMaster extends Script
+ {
+@@ -219,6 +219,11 @@ public class AwakeningMaster extends Script
+ 			return "ertheia.html";
+ 		}
+ 		
++		if (!hasQuestItems(player, SCROLL_OF_AFTERLIFE) || (player.getLevel() < 85) || !player.isInCategory(CategoryType.FOURTH_CLASS_GROUP))
++		{
++			return npc.getId() + "-no.htm";
++		}
++		
+ 		return npc.getId() + ".html";
+ 	}
+ 	
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/ertheia.html dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/ertheia.html
+index b8234c0..2d2ab79 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/ertheia.html
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/ertheia.html
+@@ -1,5 +1,5 @@
+-<html><body>
++<html><body><br>
+ We can't accept your power yet. You'll need to go back.<br>
+-<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br>
+-If you have a Fragment of Chaos, you can Awaken after changing the power of your dual class through Hardin.</font>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
+ </body></html>
+\ No newline at end of file
+diff --git game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33397-no.htm game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33397-no.htm
+index f2e8860..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33397-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33397-no.htm
+@@ -1,33 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292"
+-                   background="L2UI_CT1.HtmlWnd_DF_TextureKnight">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as a Sigel Knight.<br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.) </font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33398-no.htm dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33398-no.htm
+index bb97e3e..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33398-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33398-no.htm
+@@ -1,33 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292"
+-                   background="L2UI_CT1.HtmlWnd_DF_TextureWarrior">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as a Tyrr Warrior. <br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.) </font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33399-no.htm dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33399-no.htm
+index 36cb2bf..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33399-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33399-no.htm
+@@ -1,32 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292" background="L2UI_CT1.HtmlWnd_DF_TextureRogue">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as an Othell Rogue.<br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.)</font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33400-no.htm dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33400-no.htm
+index 90836f4..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33400-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33400-no.htm
+@@ -1,33 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292"
+-                   background="L2UI_CT1.HtmlWnd_DF_TextureArcher">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as a Yul Archer. <br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.) </font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33401-no.htm dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33401-no.htm
+index b3caa95..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33401-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33401-no.htm
+@@ -1,33 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292"
+-                   background="L2UI_CT1.HtmlWnd_DF_TextureWizard">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as a Feoh Wizard.<br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.)</font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33402-no.htm dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33402-no.htm
+index d81b4e8..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33402-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33402-no.htm
+@@ -1,33 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292"
+-                   background="L2UI_CT1.HtmlWnd_DF_TextureEnchanter">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as an Iss Enchanter. <br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.)</font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33403-no.htm dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33403-no.htm
+index d0a9fb6..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33403-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33403-no.htm
+@@ -1,33 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292"
+-                   background="L2UI_CT1.HtmlWnd_DF_TextureSummoner">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as a Wynn Summoner. <br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.) </font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33404-no.htm dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33404-no.htm
+index 918965a..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33404-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33404-no.htm
+@@ -1,33 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292"
+-                   background="L2UI_CT1.HtmlWnd_DF_TextureHealer">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as an Aeore Healer. <br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.)</font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file

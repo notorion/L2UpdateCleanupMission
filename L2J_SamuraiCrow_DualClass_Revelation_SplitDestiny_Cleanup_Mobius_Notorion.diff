@@ -1,0 +1,1838 @@
+diff --git dist/game/data/scripts/ai/areas/Aden/Gallias/34514.html dist/game/data/scripts/ai/areas/Aden/Gallias/34514.html
+index 0929343..44c95b3 100644
+--- dist/game/data/scripts/ai/areas/Aden/Gallias/34514.html
++++ dist/game/data/scripts/ai/areas/Aden/Gallias/34514.html
+@@ -1,10 +1,4 @@
+ <html><body>Dual Class Certificate Manager:<br>
+-When you get the Dual Class after thorough training, special skills will become available to you.<br>
+-After you reach a certain level, you can get <font color="LEVEL">Dual Class certification</font> and <font color="LEVEL">improved Dual Class certification</font>. It will help you to upgrade your skills. But keep in mind that the certifications are available only in dual class.<br>
+-The certifications will allow you to learn <font color="LEVEL">Dual Class skills</font> for your Main Class.<br>
+-Let's see if you took your training seriously.<br>
+-<Button ALIGN=LEFT ICON="NORMAL" action="bypass Script Gallias 34514-01.html">Ask about Dual Class certification.</Button>
+-<Button ALIGN=LEFT ICON="NORMAL" action="bypass Script Gallias 34514-26.html">Receive Dual Class certification (Lv. 105)</Button>
+-<Button ALIGN=LEFT ICON="NORMAL" action="bypass Script Gallias 34514-35.html">Receive improved Dual Class certification (Lv. 110)</Button>
+-<Button ALIGN=LEFT ICON="NORMAL" action="bypass Script Gallias 34514-08.html">Learn or forget Dual Class skills</Button>
++The power accumulated by your dual class growth is absorbed by the Exalted abilities.<br>
++If you want to become even stronger, go to Lionel Hunter in Heine and complete the Exalted missions.<br>
+ </body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/Aden/Gallias/Gallias.java dist/game/data/scripts/ai/areas/Aden/Gallias/Gallias.java
+index 9a56dda..c232fb4 100644
+--- dist/game/data/scripts/ai/areas/Aden/Gallias/Gallias.java
++++ dist/game/data/scripts/ai/areas/Aden/Gallias/Gallias.java
+@@ -42,7 +42,7 @@ import org.l2jmobius.gameserver.network.clientpackets.RequestAcquireSkill;
+ 
+ /**
+  * Gallias AI. (Based on Trandon AI)
+- * @author Mobius
++ * @author Mobius, Notorion
+  */
+ public class Gallias extends Script
+ {
+@@ -74,6 +74,13 @@ public class Gallias extends Script
+ 	
+ 	@Override
+ 	public String onEvent(String event, Npc npc, Player player)
++	{
++		// Samurai Crow: Dual Class Certification NPC services removed (effects moved to Exalted Abilities).
++		return "34514.html";
++	}
++	
++	@SuppressWarnings("unused")
++	private String onEventLegacy(String event, Npc npc, Player player)
+ 	{
+ 		final String[] substrings = event.split(" ");
+ 		if (substrings.length < 1)
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/MonkOfChaos/33880.html dist/game/data/scripts/ai/areas/TalkingIsland/MonkOfChaos/33880.html
+index 2683c1d..8de1c10 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/MonkOfChaos/33880.html
++++ dist/game/data/scripts/ai/areas/TalkingIsland/MonkOfChaos/33880.html
+@@ -1,6 +1,8 @@
+ <html><body>Monk of Chaos:<br>
+-Chaos is integral to both creation and destruction.<br>
+-It is the truth of all things.<br>
+-We, the Monks of Chaos, respect and enforce Chaos' will. If you wish, I can tell you about our master's will.<br>
+-<Button ALIGN=LEFT ICON="NORMAL" action="bypass Script MonkOfChaos 33880-1.html">"What is the Chaos Revelation?"</Button>
++The Chaos destroys the old order to create a new one in its place.<br>
++It's all in accordance with the laws of the Universe.<br>
++As the Monks of Chaos, we dedicate our life to such transformations.<br>
++The Chaos shows us that nothing is eternal. When one door closes, another one is always open.<br>
++The answer to the Chaos Prophecy that you remember lies on the Path of Exalted now. Eva's Knight is following it.<br>
++Go after him.
+ </body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/MonkOfChaos/MonkOfChaos.java dist/game/data/scripts/ai/areas/TalkingIsland/MonkOfChaos/MonkOfChaos.java
+index 4c3e08b..ba0f827 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/MonkOfChaos/MonkOfChaos.java
++++ dist/game/data/scripts/ai/areas/TalkingIsland/MonkOfChaos/MonkOfChaos.java
+@@ -37,7 +37,7 @@
+ 
+ /**
+  * Monk of Chaos AI.
+- * @author Sdw, Mobius
++ * @author Sdw, Mobius, Notorion
+  */
+ public class MonkOfChaos extends Script
+ {
+@@ -67,6 +67,13 @@
+ 	
+ 	@Override
+ 	public String onEvent(String event, Npc npc, Player player)
++	{
++		// Samurai Crow: Revelation skill NPC services removed (effects moved to Exalted Abilities).
++		return "33880.html";
++	}
++	
++	@SuppressWarnings("unused")
++	private String onEventLegacy(String event, Npc npc, Player player)
+ 	{
+ 		String htmltext = null;
+ 		switch (event)
+diff --git dist/game/data/scripts/ai/areas/Aden/Joachim/Joachim.java dist/game/data/scripts/ai/areas/Aden/Joachim/Joachim.java
+index eab1b73..3eac511 100644
+--- dist/game/data/scripts/ai/areas/Aden/Joachim/Joachim.java
++++ dist/game/data/scripts/ai/areas/Aden/Joachim/Joachim.java
+@@ -45,16 +45,13 @@ import org.l2jmobius.gameserver.mechanics.events.annotations.Id;
+ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterEvent;
+ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
+ import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcMenuSelect;
+-import org.l2jmobius.gameserver.mechanics.script.QuestState;
+ import org.l2jmobius.gameserver.mechanics.script.Script;
+ import org.l2jmobius.gameserver.network.serverpackets.AcquireSkillList;
+ import org.l2jmobius.gameserver.network.serverpackets.ExSubjobInfo;
+ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
+ 
+-import quests.Q10107_SplitDestiny.Q10107_SplitDestiny;
+-
+ /**
+- * @author Mobius
++ * @author Mobius, Notorion
+  */
+ public class Joachim extends Script
+ {
+@@ -96,7 +93,6 @@ public class Joachim extends Script
+ 	{
+ 		addStartNpc(JOACHIM);
+ 		addTalkId(JOACHIM);
+-		addFirstTalkId(JOACHIM);
+ 	}
+ 	
+ 	@Override
+@@ -112,15 +108,6 @@ public class Joachim extends Script
+ 					return "noQuest.html";
+ 				}
+ 				
+-				if (PlayerConfig.DISABLE_TUTORIAL)
+-				{
+-					final QuestState qs = player.getQuestState(Q10107_SplitDestiny.class.getSimpleName());
+-					if ((qs == null) || (!qs.isCompleted() && !PlayerConfig.ALT_GAME_DUALCLASS_WITHOUT_QUEST))
+-					{
+-						return "noQuest.html";
+-					}
+-				}
+-				
+ 				if (player.getLevel() < 105)
+ 				{
+ 					htmltext = "noLevel.html";
+@@ -370,12 +357,6 @@ public class Joachim extends Script
+ 		return POWER_ITEMS.entrySet().stream().filter(e -> player.isInCategory(e.getKey())).mapToInt(Entry::getValue).findFirst().orElse(0);
+ 	}
+ 	
+-	@Override
+-	public String onFirstTalk(Npc npc, Player player)
+-	{
+-		return npc.getId() + ".html";
+-	}
+-	
+ 	public static void main(String[] args)
+ 	{
+ 		new Joachim();
+diff --git dist/game/data/scripts/quests/QuestMasterHandler.java dist/game/data/scripts/quests/QuestMasterHandler.java
+index 6692eff..ebe21ee 100644
+--- dist/game/data/scripts/quests/QuestMasterHandler.java
++++ dist/game/data/scripts/quests/QuestMasterHandler.java
+@@ -65,7 +65,6 @@ import quests.Q10103_StrengthOfSpirit.Q10103_StrengthOfSpirit;
+ import quests.Q10104_MysteriousPowersInfluence.Q10104_MysteriousPowersInfluence;
+ import quests.Q10105_RealBattle.Q10105_RealBattle;
+ import quests.Q10106_CurseOfUndying.Q10106_CurseOfUndying;
+-import quests.Q10107_SplitDestiny.Q10107_SplitDestiny;
+ import quests.Q10108_AntidoteIngredients.Q10108_AntidoteIngredients;
+ import quests.Q10109_Resurrected.Q10109_Resurrected;
+ import quests.Q10110_DeathlyMischief.Q10110_DeathlyMischief;
+@@ -390,7 +389,7 @@ import quests.Q30002_TamingWildBeasts.Q30002_TamingWildBeasts;
+ import quests.Q30003_FieldRaidDefeatChaosGolems.Q30003_FieldRaidDefeatChaosGolems;
+ 
+ /**
+- * @author NosBit, Mobius
++ * @author NosBit, Mobius, Notorion
+  */
+ public class QuestMasterHandler
+ {
+@@ -440,7 +439,6 @@ public class QuestMasterHandler
+ 		Q10104_MysteriousPowersInfluence.class,
+ 		Q10105_RealBattle.class,
+ 		Q10106_CurseOfUndying.class,
+-		Q10107_SplitDestiny.class,
+ 		Q10108_AntidoteIngredients.class,
+ 		Q10109_Resurrected.class,
+ 		Q10110_DeathlyMischief.class,
+diff --git dist/game/data/NewQuestData.xml dist/game/data/NewQuestData.xml
+index bfdcde7..7b0279a 100644
+--- dist/game/data/NewQuestData.xml
++++ dist/game/data/NewQuestData.xml
+@@ -774,25 +774,6 @@
+ 			<param name="goalString">Monsters in the Ruins of Despair</param>
+ 		</goals>
+ 	</quest>
+-	<quest id="10107" type="1" name="Split Destiny" endNpcId="34513">
+-		<locations>
+-			<param name="endLocationId">1045</param>
+-			<param name="questLocationId">1046</param>
+-		</locations>
+-		<conditions>
+-			<param name="minLevel">105</param>
+-			<param name="classIds">148;149;150;151;152;153;154;155;156;157;158;159;160;161;162;163;164;165;166;167;168;169;170;171;172;173;174;175;176;177;178;179;180;181;188;189;216;235;259</param>
+-		</conditions>
+-		<rewards>
+-			<items>
+-				<item id="48848" count="5" />
+-			</items>
+-		</rewards>
+-		<goals>
+-			<param name="goalCount">1</param>
+-			<param name="goalString">Get a dual class</param>
+-		</goals>
+-	</quest>
+ 	<quest id="10108" type="1" name="Antidote Ingredients" startNpcId="34505" endNpcId="33177">
+ 		<locations>
+ 			<param name="startLocationId">1002</param>
+diff --git dist/game/data/stats/players/skillTrees/dualClassSkillTree.xml dist/game/data/stats/players/skillTrees/dualClassSkillTree.xml
+index ed26f46..f166e10 100644
+--- dist/game/data/stats/players/skillTrees/dualClassSkillTree.xml
++++ dist/game/data/stats/players/skillTrees/dualClassSkillTree.xml
+@@ -1,105 +1,4 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/skillTrees.xsd">
+-	<skillTree type="dualClassSkillTree">
+-		<skill skillName="Dual Certification - Attack" skillId="1962" skillLevel="1" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Attack" skillId="1962" skillLevel="2" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Attack" skillId="1962" skillLevel="3" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Attack" skillId="1962" skillLevel="4" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Berserker's Rage" skillId="1974" skillLevel="1" getLevel="1">
+-			<item id="36078" count="3" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Condition" skillId="1965" skillLevel="1" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Condition" skillId="1965" skillLevel="2" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Condition" skillId="1965" skillLevel="3" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Condition" skillId="1965" skillLevel="4" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Death" skillId="2000" skillLevel="1" getLevel="1">
+-			<item id="36078" count="2" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Defense" skillId="1963" skillLevel="1" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Defense" skillId="1963" skillLevel="2" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Defense" skillId="1963" skillLevel="3" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Defense" skillId="1963" skillLevel="4" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Light of Protection" skillId="1978" skillLevel="1" getLevel="1">
+-			<item id="36078" count="3" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Magical" skillId="1971" skillLevel="1" getLevel="1">
+-			<item id="36078" count="2" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Master's Rage" skillId="1976" skillLevel="1" getLevel="1">
+-			<item id="36078" count="3" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Physical" skillId="1970" skillLevel="1" getLevel="1">
+-			<item id="36078" count="2" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Recovery" skillId="1999" skillLevel="1" getLevel="1">
+-			<item id="36078" count="2" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Speed" skillId="1964" skillLevel="1" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Speed" skillId="1964" skillLevel="2" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Speed" skillId="1964" skillLevel="3" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Speed" skillId="1964" skillLevel="4" getLevel="1">
+-			<item id="36078" count="1" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Vampiric" skillId="1968" skillLevel="1" getLevel="1">
+-			<item id="36078" count="2" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<skill skillName="Dual Certification - Vital" skillId="1998" skillLevel="1" getLevel="1">
+-			<item id="36078" count="2" /> <!-- Certificate - Dual Class -->
+-		</skill>
+-		<!-- Homunculus Ch. 2 -->
+-		<skill skillName="Improved Dual Certification - P. Atk." skillId="30882" skillLevel="1" getLevel="1">
+-			<item id="81731" count="1" /> <!-- Certificate - Dual Class (Enhanced) -->
+-		</skill>
+-		<skill skillName="Improved Dual Certification - M. Atk." skillId="30883" skillLevel="1" getLevel="1">
+-			<item id="81731" count="1" /> <!-- Certificate - Dual Class (Enhanced) -->
+-		</skill>
+-		<skill skillName="Improved Dual Certification - Vital" skillId="30884" skillLevel="1" getLevel="1">
+-			<item id="81731" count="1" /> <!-- Certificate - Dual Class (Enhanced) -->
+-		</skill>
+-		<skill skillName="Improved Dual Certification - Vital Increase" skillId="30885" skillLevel="1" getLevel="1">
+-			<item id="81731" count="1" /> <!-- Certificate - Dual Class (Enhanced) -->
+-		</skill>
+-		<skill skillName="Improved Dual Certification - Adena Increase" skillId="30886" skillLevel="1" getLevel="1">
+-			<item id="81731" count="1" /> <!-- Certificate - Dual Class (Enhanced) -->
+-		</skill>
+-		<skill skillName="Improved Dual Certification - Attribute Attack" skillId="30887" skillLevel="1" getLevel="1">
+-			<item id="81731" count="1" /> <!-- Certificate - Dual Class (Enhanced) -->
+-		</skill>
+-		<skill skillName="Improved Dual Certification - Attribute Resistance" skillId="30888" skillLevel="1" getLevel="1">
+-			<item id="81731" count="1" /> <!-- Certificate - Dual Class (Enhanced) -->
+-		</skill>
+-		<skill skillName="Improved Dual Certification - Critical Attack Resistance" skillId="30889" skillLevel="1" getLevel="1">
+-			<item id="81731" count="1" /> <!-- Certificate - Dual Class (Enhanced) -->
+-		</skill>
+-	</skillTree>
++	<skillTree type="dualClassSkillTree" />
+ </list>
+\ No newline at end of file
+diff --git dist/game/data/stats/players/skillTrees/revelationSkillTree.xml dist/game/data/stats/players/skillTrees/revelationSkillTree.xml
+index 623cef4..692ca9d 100644
+--- dist/game/data/stats/players/skillTrees/revelationSkillTree.xml
++++ dist/game/data/stats/players/skillTrees/revelationSkillTree.xml
+@@ -1,67 +1,5 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/skillTrees.xsd">
+-	<skillTree type="revelationSkillTree" subType="BASECLASS">
+-		<skill skillName="Unbind" skillId="1904" skillLevel="1" getLevel="85">
+-			<item id="37374" count="1" />
+-		</skill>
+-		<skill skillName="Prevision" skillId="1907" skillLevel="1" getLevel="85">
+-			<item id="37374" count="1" />
+-		</skill>
+-		<skill skillName="Disparition" skillId="1912" skillLevel="1" getLevel="85">
+-			<item id="37374" count="1" />
+-		</skill>
+-		<skill skillName="Savage" skillId="1914" skillLevel="1" getLevel="85">
+-			<item id="37374" count="1" />
+-		</skill>
+-		<skill skillName="Undying Will" skillId="1917" skillLevel="1" getLevel="85">
+-			<item id="37374" count="1" />
+-		</skill>
+-		<skill skillName="Endurance" skillId="1920" skillLevel="1" getLevel="85">
+-			<item id="37374" count="1" />
+-		</skill>
+-		<skill skillName="Earth Tremor" skillId="1922" skillLevel="1" getLevel="85">
+-			<item id="37374" count="1" />
+-		</skill>
+-		<skill skillName="Soul Protection" skillId="1925" skillLevel="1" getLevel="85">
+-			<item id="37374" count="1" />
+-		</skill>
+-		<skill skillName="Hurricane Shackle" skillId="1996" skillLevel="1" getLevel="85">
+-			<item id="37374" count="1" />
+-		</skill>
+-		<skill skillName="Gravity Exile" skillId="1997" skillLevel="1" getLevel="85">
+-			<item id="37374" count="1" />
+-		</skill>
+-	</skillTree>
+-	<skillTree type="revelationSkillTree" subType="DUALCLASS">
+-		<skill skillName="Unbind" skillId="1904" skillLevel="1" getLevel="85">
+-			<item id="37375" count="1" />
+-		</skill>
+-		<skill skillName="Prevision" skillId="1907" skillLevel="1" getLevel="85">
+-			<item id="37375" count="1" />
+-		</skill>
+-		<skill skillName="Disparition" skillId="1912" skillLevel="1" getLevel="85">
+-			<item id="37375" count="1" />
+-		</skill>
+-		<skill skillName="Savage" skillId="1914" skillLevel="1" getLevel="85">
+-			<item id="37375" count="1" />
+-		</skill>
+-		<skill skillName="Undying Will" skillId="1917" skillLevel="1" getLevel="85">
+-			<item id="37375" count="1" />
+-		</skill>
+-		<skill skillName="Endurance" skillId="1920" skillLevel="1" getLevel="85">
+-			<item id="37375" count="1" />
+-		</skill>
+-		<skill skillName="Earth Tremor" skillId="1922" skillLevel="1" getLevel="85">
+-			<item id="37375" count="1" />
+-		</skill>
+-		<skill skillName="Soul Protection" skillId="1925" skillLevel="1" getLevel="85">
+-			<item id="37375" count="1" />
+-		</skill>
+-		<skill skillName="Hurricane Shackle" skillId="1996" skillLevel="1" getLevel="85">
+-			<item id="37375" count="1" />
+-		</skill>
+-		<skill skillName="Gravity Exile" skillId="1997" skillLevel="1" getLevel="85">
+-			<item id="37375" count="1" />
+-		</skill>
+-	</skillTree>
++	<skillTree type="revelationSkillTree" subType="BASECLASS" />
++	<skillTree type="revelationSkillTree" subType="DUALCLASS" />
+ </list>
+\ No newline at end of file
+diff --git dist/game/data/xsd/skillTrees.xsd dist/game/data/xsd/skillTrees.xsd
+index 583c0c0..37733df 100644
+--- dist/game/data/xsd/skillTrees.xsd
++++ dist/game/data/xsd/skillTrees.xsd
+@@ -6,7 +6,7 @@
+ 				<xs:element name="skillTree" minOccurs="1" maxOccurs="unbounded">
+ 					<xs:complexType>
+ 						<xs:sequence minOccurs="1" maxOccurs="1">
+-							<xs:element name="skill" minOccurs="1" maxOccurs="unbounded">
++							<xs:element name="skill" minOccurs="0" maxOccurs="unbounded">
+ 								<xs:complexType>
+ 									<xs:sequence minOccurs="1" maxOccurs="1">
+ 										<xs:element name="subClassConditions" minOccurs="0" maxOccurs="unbounded">
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/AeoreCardinal.xml dist/game/data/stats/players/skillTrees/4rthClass/AeoreCardinal.xml
+index 7d28998..ce2858d 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/AeoreCardinal.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/AeoreCardinal.xml
+@@ -549,19 +549,6 @@
+ 		<skill skillName="Aeore's Defense Mastery" skillId="11791" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		<skill skillName="Superior Mental Attack Resistance" skillId="11792" skillLevel="12" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/AeoreEva'sSaint.xml dist/game/data/stats/players/skillTrees/4rthClass/AeoreEva'sSaint.xml
+index ca9231c..e04817b 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/AeoreEva'sSaint.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/AeoreEva'sSaint.xml
+@@ -550,19 +550,6 @@
+ 		<skill skillName="Aeore's Defense Mastery" skillId="11791" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		<skill skillName="Superior Mental Attack Resistance" skillId="11792" skillLevel="12" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/AeoreShillienSaint.xml dist/game/data/stats/players/skillTrees/4rthClass/AeoreShillienSaint.xml
+index b371410..f560fcb 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/AeoreShillienSaint.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/AeoreShillienSaint.xml
+@@ -569,19 +569,6 @@
+ 		<skill skillName="Superior Mental Attack Resistance" skillId="11792" skillLevel="12" getLevel="120" levelUpSp="436393" />
+ 
+ 
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/FeohArchmage.xml dist/game/data/stats/players/skillTrees/4rthClass/FeohArchmage.xml
+index 0e14719..6251fcf 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/FeohArchmage.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/FeohArchmage.xml
+@@ -578,19 +578,6 @@
+ 			<item id="39738,81887" count="64" /> <!-- Rune Stone -->
+ 		</skill>
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/FeohMysticMuse.xml dist/game/data/stats/players/skillTrees/4rthClass/FeohMysticMuse.xml
+index 3c0fe27..5b6d743 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/FeohMysticMuse.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/FeohMysticMuse.xml
+@@ -565,19 +565,6 @@
+ 			<item id="39738,81887" count="64" /> <!-- Rune Stone -->
+ 		</skill>
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/FeohSoulhound.xml dist/game/data/stats/players/skillTrees/4rthClass/FeohSoulhound.xml
+index b69a3d4..6ca76dc 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/FeohSoulhound.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/FeohSoulhound.xml
+@@ -587,19 +587,6 @@
+ 			<item id="39738,81887" count="64" /> <!-- Rune Stone -->
+ 		</skill>
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/FeohSoultaker.xml dist/game/data/stats/players/skillTrees/4rthClass/FeohSoultaker.xml
+index 2420909..5591dcf 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/FeohSoultaker.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/FeohSoultaker.xml
+@@ -601,19 +601,6 @@
+ 		</skill>
+ 
+ 	
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/FeohStormScreamer.xml dist/game/data/stats/players/skillTrees/4rthClass/FeohStormScreamer.xml
+index 95925c0..a53e430 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/FeohStormScreamer.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/FeohStormScreamer.xml
+@@ -563,19 +563,6 @@
+ 			<item id="39738,81887" count="64" /> <!-- Rune Stone -->
+ 		</skill>
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/IssDominator.xml dist/game/data/stats/players/skillTrees/4rthClass/IssDominator.xml
+index f95eb3a..d62d1e7 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/IssDominator.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/IssDominator.xml
+@@ -556,19 +556,6 @@
+ 			<item id="39738,81887" count="64" /> <!-- Rune Stone -->
+ 		</skill>
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/IssDoomcryer.xml dist/game/data/stats/players/skillTrees/4rthClass/IssDoomcryer.xml
+index e18f96a..9eadc8f 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/IssDoomcryer.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/IssDoomcryer.xml
+@@ -509,19 +509,6 @@
+ 		</skill>
+ 		<skill skillName="Iss' Defense Mastery" skillId="30895" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/IssHierophant.xml dist/game/data/stats/players/skillTrees/4rthClass/IssHierophant.xml
+index 9d430ca..293d6db 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/IssHierophant.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/IssHierophant.xml
+@@ -519,19 +519,6 @@
+ 		</skill>
+ 		<skill skillName="Iss' Defense Mastery" skillId="30895" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/IssSpectralDancer.xml dist/game/data/stats/players/skillTrees/4rthClass/IssSpectralDancer.xml
+index c5e924a..b9deeb7 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/IssSpectralDancer.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/IssSpectralDancer.xml
+@@ -517,19 +517,6 @@
+ 		</skill>
+ 		<skill skillName="Iss' Defense Mastery" skillId="30895" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/IssSwordMuse.xml dist/game/data/stats/players/skillTrees/4rthClass/IssSwordMuse.xml
+index 7e01e83..8980c2a 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/IssSwordMuse.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/IssSwordMuse.xml
+@@ -543,19 +543,6 @@
+ 		</skill>
+ 		<skill skillName="Iss' Defense Mastery" skillId="30895" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/OthellAdventurer.xml dist/game/data/stats/players/skillTrees/4rthClass/OthellAdventurer.xml
+index 755134a..f651539 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/OthellAdventurer.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/OthellAdventurer.xml
+@@ -564,19 +564,6 @@
+ 		</skill>
+ 		<skill skillName="Othell's Defense Mastery" skillId="30893" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/OthellFortuneSeeker.xml dist/game/data/stats/players/skillTrees/4rthClass/OthellFortuneSeeker.xml
+index 4ff13d2..992d20d 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/OthellFortuneSeeker.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/OthellFortuneSeeker.xml
+@@ -576,19 +576,6 @@
+ 		</skill>
+ 		<skill skillName="Othell's Defense Mastery" skillId="30893" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/OthellGhostHunter.xml dist/game/data/stats/players/skillTrees/4rthClass/OthellGhostHunter.xml
+index 3a85c46..a636b55 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/OthellGhostHunter.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/OthellGhostHunter.xml
+@@ -567,19 +567,6 @@
+ 		</skill>
+ 		<skill skillName="Othell's Defense Mastery" skillId="30893" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/OthellWindRider.xml dist/game/data/stats/players/skillTrees/4rthClass/OthellWindRider.xml
+index 05fb1b2..7a59fc1 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/OthellWindRider.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/OthellWindRider.xml
+@@ -568,19 +568,6 @@
+ 		</skill>
+ 		<skill skillName="Othell's Defense Mastery" skillId="30893" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/SigelEva'sTemplar.xml dist/game/data/stats/players/skillTrees/4rthClass/SigelEva'sTemplar.xml
+index 249c48d..0f5fb96 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/SigelEva'sTemplar.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/SigelEva'sTemplar.xml
+@@ -547,19 +547,6 @@
+ 		</skill>
+ 		<skill skillName="Sigel's Defense Mastery" skillId="30891" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/SigelHellKnight.xml dist/game/data/stats/players/skillTrees/4rthClass/SigelHellKnight.xml
+index 7c0dad5..5bd5f09 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/SigelHellKnight.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/SigelHellKnight.xml
+@@ -526,19 +526,6 @@
+ 		</skill>
+ 		<skill skillName="Sigel's Defense Mastery" skillId="30891" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/SigelPhoenixKnight.xml dist/game/data/stats/players/skillTrees/4rthClass/SigelPhoenixKnight.xml
+index e1331e8..c5a286b 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/SigelPhoenixKnight.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/SigelPhoenixKnight.xml
+@@ -537,19 +537,6 @@
+ 		</skill>
+ 		<skill skillName="Sigel's Defense Mastery" skillId="30891" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/SigelShillienTemplar.xml dist/game/data/stats/players/skillTrees/4rthClass/SigelShillienTemplar.xml
+index d697c41..590cd6a 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/SigelShillienTemplar.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/SigelShillienTemplar.xml
+@@ -548,19 +548,6 @@
+ 		</skill>
+ 		<skill skillName="Sigel's Defense Mastery" skillId="30891" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/TyrrDoombringer.xml dist/game/data/stats/players/skillTrees/4rthClass/TyrrDoombringer.xml
+index fdc82b2..7babca3 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/TyrrDoombringer.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/TyrrDoombringer.xml
+@@ -570,19 +570,6 @@
+ 		</skill>
+ 		<skill skillName="Tyrr's Defense Mastery" skillId="30892" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/TyrrDreadnought.xml dist/game/data/stats/players/skillTrees/4rthClass/TyrrDreadnought.xml
+index 6763943..74033a7 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/TyrrDreadnought.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/TyrrDreadnought.xml
+@@ -592,19 +592,6 @@
+ 		<skill skillName="Tyrr's Defense Mastery" skillId="30892" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+ 	
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/TyrrDuelist.xml dist/game/data/stats/players/skillTrees/4rthClass/TyrrDuelist.xml
+index 4271056..bb2c345 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/TyrrDuelist.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/TyrrDuelist.xml
+@@ -550,19 +550,6 @@
+ 		</skill>
+ 		<skill skillName="Tyrr's Defense Mastery" skillId="30892" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/TyrrGrandKhavatari.xml dist/game/data/stats/players/skillTrees/4rthClass/TyrrGrandKhavatari.xml
+index e94ca37..0ab49a1 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/TyrrGrandKhavatari.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/TyrrGrandKhavatari.xml
+@@ -533,19 +533,6 @@
+ 		</skill>
+ 		<skill skillName="Tyrr's Defense Mastery" skillId="30892" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/TyrrMaestro.xml dist/game/data/stats/players/skillTrees/4rthClass/TyrrMaestro.xml
+index 56781a5..e9d5482 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/TyrrMaestro.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/TyrrMaestro.xml
+@@ -553,19 +553,6 @@
+ 			<item id="39738,81887" count="64" /> <!-- Rune Stone -->
+ 		</skill>
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/TyrrTitan.xml dist/game/data/stats/players/skillTrees/4rthClass/TyrrTitan.xml
+index 4adab7c..e2264f1 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/TyrrTitan.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/TyrrTitan.xml
+@@ -527,19 +527,6 @@
+ 		</skill>
+ 		<skill skillName="Tyrr's Defense Mastery" skillId="30892" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/WynnArcanaLord.xml dist/game/data/stats/players/skillTrees/4rthClass/WynnArcanaLord.xml
+index 5220d76..39a9327 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/WynnArcanaLord.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/WynnArcanaLord.xml
+@@ -548,19 +548,6 @@
+ 		<skill skillName="Superior Light Armor Mastery" skillId="11295" skillLevel="12" getLevel="120" levelUpSp="436393" />
+ 		<skill skillName="Wynn's Defense Mastery" skillId="30896" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/WynnElementalMaster.xml dist/game/data/stats/players/skillTrees/4rthClass/WynnElementalMaster.xml
+index c2c59a3..900084a 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/WynnElementalMaster.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/WynnElementalMaster.xml
+@@ -544,19 +544,6 @@
+ 		<skill skillName="Superior Light Armor Mastery" skillId="11295" skillLevel="12" getLevel="120" levelUpSp="436393" />
+ 		<skill skillName="Wynn's Defense Mastery" skillId="30896" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/WynnSpectralMaster.xml dist/game/data/stats/players/skillTrees/4rthClass/WynnSpectralMaster.xml
+index 7245af5..2620cc6 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/WynnSpectralMaster.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/WynnSpectralMaster.xml
+@@ -553,19 +553,6 @@
+ 		<skill skillName="Superior Light Armor Mastery" skillId="11295" skillLevel="12" getLevel="120" levelUpSp="436393" />
+ 		<skill skillName="Wynn's Defense Mastery" skillId="30896" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/YulGhostSentinel.xml dist/game/data/stats/players/skillTrees/4rthClass/YulGhostSentinel.xml
+index 398982f..50b8b47 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/YulGhostSentinel.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/YulGhostSentinel.xml
+@@ -565,19 +565,6 @@
+ 		<skill skillName="Superior Elemental Resistance" skillId="10800" skillLevel="12" getLevel="120" levelUpSp="436393" />
+ 		<skill skillName="Yul's Defense Mastery" skillId="30894" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/YulMoonlightSentinel.xml dist/game/data/stats/players/skillTrees/4rthClass/YulMoonlightSentinel.xml
+index 9133d45..298f8e8 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/YulMoonlightSentinel.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/YulMoonlightSentinel.xml
+@@ -564,19 +564,6 @@
+ 		<skill skillName="Superior Elemental Resistance" skillId="10800" skillLevel="12" getLevel="120" levelUpSp="436393" />
+ 		<skill skillName="Yul's Defense Mastery" skillId="30894" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/YulSagittarius.xml dist/game/data/stats/players/skillTrees/4rthClass/YulSagittarius.xml
+index 4af8b58..9ea0dd7 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/YulSagittarius.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/YulSagittarius.xml
+@@ -566,19 +566,6 @@
+ 		<skill skillName="Superior Elemental Resistance" skillId="10800" skillLevel="12" getLevel="120" levelUpSp="436393" />
+ 		<skill skillName="Yul's Defense Mastery" skillId="30894" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/4rthClass/YulTrickster.xml dist/game/data/stats/players/skillTrees/4rthClass/YulTrickster.xml
+index 7dcf584..947d4ac 100644
+--- dist/game/data/stats/players/skillTrees/4rthClass/YulTrickster.xml
++++ dist/game/data/stats/players/skillTrees/4rthClass/YulTrickster.xml
+@@ -569,19 +569,6 @@
+ 		<skill skillName="Superior Elemental Resistance" skillId="10800" skillLevel="12" getLevel="120" levelUpSp="436393" />
+ 		<skill skillName="Yul's Defense Mastery" skillId="30894" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/DeathKnight/SigelDeathKnight.xml dist/game/data/stats/players/skillTrees/DeathKnight/SigelDeathKnight.xml
+index 5c8d33e..1d924e5 100644
+--- dist/game/data/stats/players/skillTrees/DeathKnight/SigelDeathKnight.xml
++++ dist/game/data/stats/players/skillTrees/DeathKnight/SigelDeathKnight.xml
+@@ -189,19 +189,6 @@
+ 		<skill skillName="Superior Heavy Armor Mastery" skillId="30982" skillLevel="12" getLevel="120" levelUpSp="436393" />
+ 		<skill skillName="Superior Elemental Mastery" skillId="30983" skillLevel="12" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/Ertheia/Eviscerator.xml dist/game/data/stats/players/skillTrees/Ertheia/Eviscerator.xml
+index 3af8dc1..cac6e02 100644
+--- dist/game/data/stats/players/skillTrees/Ertheia/Eviscerator.xml
++++ dist/game/data/stats/players/skillTrees/Ertheia/Eviscerator.xml
+@@ -334,19 +334,6 @@
+ 		<skill skillName="Eminent Attribute Resistance" skillId="30543" skillLevel="13" getLevel="120" levelUpSp="436393" />
+ 		<skill skillName="Eviscerator's Defense Mastery" skillId="30897" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/Ertheia/Sayha'sSeer.xml dist/game/data/stats/players/skillTrees/Ertheia/Sayha'sSeer.xml
+index 0000000..0000000 100644
+--- dist/game/data/stats/players/skillTrees/Ertheia/Sayha'sSeer.xml
++++ dist/game/data/stats/players/skillTrees/Ertheia/Sayha'sSeer.xml
+@@ -291,20 +291,6 @@
+ 		<skill skillName="Eminent Attribute Resistance" skillId="30043" skillLevel="13" getLevel="120" levelUpSp="436393" />
+ 		<skill skillName="Seer's Defense Mastery" skillId="30898" skillLevel="4" getLevel="120" levelUpSp="436393" />
+ 		
+-	
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/Samurai/Samurai.xml dist/game/data/stats/players/skillTrees/Samurai/Samurai.xml
+index 9692475..d359bf9 100644
+--- dist/game/data/stats/players/skillTrees/Samurai/Samurai.xml
++++ dist/game/data/stats/players/skillTrees/Samurai/Samurai.xml
+@@ -137,17 +137,6 @@
+ 		<skill skillName="Divine Inspiration" skillId="1405" skillLevel="6" getLevel="99" levelUpSp="500">
+ 			<item id="40065" count="1" /> <!-- Ancient Book: Divine Inspiration (Intermediate) -->
+ 		</skill>
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+ 		<skill skillName="Divine Expansion" skillId="10956" skillLevel="1" getLevel="100" levelUpSp="8809">
+ 			<item id="81887,39738" count="8" /> <!-- Rune Stone -->
+ 		</skill>
+@@ -209,4 +198,4 @@
+ 			<item id="81453" count="1" /> <!-- Enhanced Rune Stone -->
+ 		</skill>
+ 	</skillTree>
+-</list>
+\ No newline at end of file
++</list>
+diff --git dist/game/data/stats/players/skillTrees/ShineMaker/ShineMaker.xml dist/game/data/stats/players/skillTrees/ShineMaker/ShineMaker.xml
+index 18b7001..ac6e611 100644
+--- dist/game/data/stats/players/skillTrees/ShineMaker/ShineMaker.xml
++++ dist/game/data/stats/players/skillTrees/ShineMaker/ShineMaker.xml
+@@ -126,19 +126,6 @@
+ 		<skill skillName="Mystic Weapon Mastery" skillId="31292" skillLevel="7" getLevel="118" levelUpSp="436393" />
+ 		<skill skillName="Mystic Weapon Mastery" skillId="31292" skillLevel="8" getLevel="120" levelUpSp="436393" />
+ 		
+-		<!-- Dual Class -->
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		
+ 		<!-- Eraton & Masia -->
+ 		<skill skillName="Eraton's Spear" skillId="30930" skillLevel="1" getLevel="115" levelUpSp="436393" autoGet="false">
+ 			<item id="81889" count="1" /> <!-- Eraton's Historical Book -->
+diff --git dist/game/data/stats/players/skillTrees/Warg/Warg4.xml dist/game/data/stats/players/skillTrees/Warg/Warg4.xml
+index 85cfa76..5e7e3bb 100644
+--- dist/game/data/stats/players/skillTrees/Warg/Warg4.xml
++++ dist/game/data/stats/players/skillTrees/Warg/Warg4.xml
+@@ -135,17 +135,6 @@
+ 		<skill skillName="Divine Inspiration" skillId="1405" skillLevel="6" getLevel="99" levelUpSp="500">
+ 			<item id="40065" count="1" /> <!-- Ancient Book: Divine Inspiration (Intermediate) -->
+ 		</skill>
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="2" getLevel="90" getDualClassLevel="90" levelUpSp="37" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="3" getLevel="95" getDualClassLevel="95" levelUpSp="100" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="4" getLevel="99" getDualClassLevel="99" levelUpSp="500" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="5" getLevel="101" getDualClassLevel="101" levelUpSp="21143" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="6" getLevel="103" getDualClassLevel="103" levelUpSp="30447" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="7" getLevel="105" getDualClassLevel="105" levelUpSp="87688" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="8" getLevel="107" getDualClassLevel="107" levelUpSp="126271" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="9" getLevel="109" getDualClassLevel="109" levelUpSp="181830" />
+-		<skill skillName="Dual Maximum HP" skillId="1986" skillLevel="10" getLevel="110" getDualClassLevel="110" levelUpSp="436393" />
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="85" getDualClassLevel="85" levelUpSp="0" autoGet="false" />
+ 		<skill skillName="Divine Expansion" skillId="10956" skillLevel="1" getLevel="100" levelUpSp="8809">
+ 			<item id="81887,39738" count="8" /> <!-- Rune Stone -->
+ 		</skill>
+diff --git dist/game/data/stats/players/skillTrees/subClassSkillTree.xml dist/game/data/stats/players/skillTrees/subClassSkillTree.xml
+index 077d28a..f3e7c27 100644
+--- dist/game/data/stats/players/skillTrees/subClassSkillTree.xml
++++ dist/game/data/stats/players/skillTrees/subClassSkillTree.xml
+@@ -1,6 +1,4 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/skillTrees.xsd">
+-	<skillTree type="subClassSkillTree">
+-		<skill skillName="Dual Class - Renewed Energy of Power" skillId="30820" skillLevel="1" getLevel="105" learnedByFS="true" />
+-	</skillTree>
++	<skillTree type="subClassSkillTree" />
+ </list>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/Hardin.java dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/Hardin.java
+index 2aad59e..3e352ae 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/Hardin.java
++++ dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/Hardin.java
+@@ -46,7 +46,7 @@ import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
+ 
+ /**
+  * Hardin (Agent of Chaos) AI.
+- * @author Mobius
++ * @author Mobius, Notorion
+  */
+ public class Hardin extends Script
+ {
+@@ -67,6 +67,13 @@ public class Hardin extends Script
+ 	
+ 	@Override
+ 	public String onEvent(String event, Npc npc, Player player)
++	{
++		// Age of Magic: Class can no longer be changed through Agent of Chaos Hardin.
++		return "33870-no.html";
++	}
++	
++	@SuppressWarnings("unused")
++	private String onEventLegacy(String event, Npc npc, Player player)
+ 	{
+ 		final String htmltext = getHtmlMessage(player);
+ 		if (htmltext != null)
+@@ -246,10 +253,11 @@ public class Hardin extends Script
+ 	@Override
+ 	public String onFirstTalk(Npc npc, Player player)
+ 	{
+-		final String htmltext = getHtmlMessage(player);
+-		return htmltext == null ? "33870-01.html" : htmltext;
++		// Age of Magic: Class can no longer be changed through Agent of Chaos Hardin.
++		return "33870-no.html";
+ 	}
+ 	
++	@SuppressWarnings("unused")
+ 	private String getHtmlMessage(Player player)
+ 	{
+ 		if (player.getRace() == Race.ERTHEIA)
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/33870-no.html dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/33870-no.html
+index e2a47db..70c2fe9 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/33870-no.html
++++ dist/game/data/scripts/ai/areas/TalkingIsland/Hardin/33870-no.html
+@@ -1,6 +1,4 @@
+ <html><body>Hardin:<br>
+-You are weak in spirit.<br>
+-You do not get spiritual strength.<br>
+-Leave.<br>
+-(Third class can be modified using the rebirth of the Statue of Giant. Splinter Chaos can be used after applying <font color="af9878">Chaos Essences</font>.)
++I don't think you need my help.<br>
++Don't waste your time, I can't help you.
+ </body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/AwakeningMaster.java dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/AwakeningMaster.java
+index 17c94cd..8f8b8cc 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/AwakeningMaster.java
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/AwakeningMaster.java
+@@ -47,7 +47,7 @@ import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
+ 
+ /**
+  * AwakeningMaster AI.
+- * @author Sdw
++ * @author Sdw, Notorion
+  */
+ public class AwakeningMaster extends Script
+ {
+@@ -219,6 +219,11 @@ public class AwakeningMaster extends Script
+ 			return "ertheia.html";
+ 		}
+ 		
++		if (!hasQuestItems(player, SCROLL_OF_AFTERLIFE) || (player.getLevel() < 85) || !player.isInCategory(CategoryType.FOURTH_CLASS_GROUP))
++		{
++			return npc.getId() + "-no.htm";
++		}
++		
+ 		return npc.getId() + ".html";
+ 	}
+ 	
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/ertheia.html dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/ertheia.html
+index b8234c0..2d2ab79 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/ertheia.html
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/ertheia.html
+@@ -1,5 +1,5 @@
+-<html><body>
++<html><body><br>
+ We can't accept your power yet. You'll need to go back.<br>
+-<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br>
+-If you have a Fragment of Chaos, you can Awaken after changing the power of your dual class through Hardin.</font>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
+ </body></html>
+\ No newline at end of file
+diff --git game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33397-no.htm game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33397-no.htm
+index f2e8860..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33397-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33397-no.htm
+@@ -1,33 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292"
+-                   background="L2UI_CT1.HtmlWnd_DF_TextureKnight">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as a Sigel Knight.<br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.) </font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33398-no.htm dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33398-no.htm
+index bb97e3e..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33398-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33398-no.htm
+@@ -1,33 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292"
+-                   background="L2UI_CT1.HtmlWnd_DF_TextureWarrior">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as a Tyrr Warrior. <br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.) </font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33399-no.htm dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33399-no.htm
+index 36cb2bf..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33399-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33399-no.htm
+@@ -1,32 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292" background="L2UI_CT1.HtmlWnd_DF_TextureRogue">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as an Othell Rogue.<br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.)</font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33400-no.htm dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33400-no.htm
+index 90836f4..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33400-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33400-no.htm
+@@ -1,33 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292"
+-                   background="L2UI_CT1.HtmlWnd_DF_TextureArcher">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as a Yul Archer. <br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.) </font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33401-no.htm dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33401-no.htm
+index b3caa95..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33401-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33401-no.htm
+@@ -1,33 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292"
+-                   background="L2UI_CT1.HtmlWnd_DF_TextureWizard">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as a Feoh Wizard.<br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.)</font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33402-no.htm dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33402-no.htm
+index d81b4e8..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33402-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33402-no.htm
+@@ -1,33 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292"
+-                   background="L2UI_CT1.HtmlWnd_DF_TextureEnchanter">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as an Iss Enchanter. <br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.)</font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33403-no.htm dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33403-no.htm
+index d0a9fb6..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33403-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33403-no.htm
+@@ -1,33 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292"
+-                   background="L2UI_CT1.HtmlWnd_DF_TextureSummoner">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as a Wynn Summoner. <br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.) </font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file
+diff --git dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33404-no.htm dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33404-no.htm
+index 918965a..09da87b 100644
+--- dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33404-no.htm
++++ dist/game/data/scripts/ai/areas/TalkingIsland/AwakeningMaster/33404-no.htm
+@@ -1,33 +1,5 @@
+-<html>
+-<body scroll="no">
+-<!-- Edge Decoration Table -->
+-<table border="0" cellpadding="0" cellspacing="0" width="292" height="358" background="L2UI_CH3.refinewnd_back_Pattern">
+-    <tr>
+-        <td>
+-            <!-- Class Mark Table -->
+-            <table border="0" cellpadding="0" cellspacing="0" width="292"
+-                   background="L2UI_CT1.HtmlWnd_DF_TextureHealer">
+-                <tr>
+-                    <td align="center">
+-                        <!-- Text Table -->
+-                        <table border="0" cellpadding="0" cellspacing="0" width="272" height="338">
+-                            <tr>
+-                                <td height="90"></td>
+-                            </tr>
+-                            <tr>
+-                                <td align="center">It is not possible for you to Awaken as an Aeore Healer. <br>
+-                                    <font color="af9878">(Only characters level 85 or above who have completed their 3rd
+-                                        class transfer and possess the Scroll of Afterlife may Awaken.)</font></td>
+-                            </tr>
+-                        </table>
+-                        <!-- //Text Table -->
+-                    </td>
+-                </tr>
+-            </table>
+-            <!-- //Class Mark Table -->
+-        </td>
+-    </tr>
+-</table>
+-<!-- //Edge Decoration -->
+-</body>
+-</html>
+\ No newline at end of file
++<html><body><br>
++We can't accept your power yet. You'll need to go back.<br>
++<font color="af9878">(Only characters level 85 or above who have completed their 3rd class transfer and possess the Scroll of Afterlife may Awaken.)<br1>
++If you have a Chaos Fragment, you can Awaken after changing the power of your dual class through Hardin.</font>
++</body></html>
+\ No newline at end of file
